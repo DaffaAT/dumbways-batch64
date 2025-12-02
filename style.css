@@ -1,0 +1,42 @@
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    text-align: center; /* agar teks di div juga ikut tengah */
+    padding-top: 1cm;
+}
+.intro{
+    font-weight: bold;
+}
+.intro-box{
+    width: 1000px;
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.37);
+}
+.card {
+    align-items: center;
+    width: 250px;
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.37);
+    margin-left: auto;
+    margin-right: auto; 
+}
+
+/* On mouse-over, add a deeper shadow */
+.card:hover {
+  box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+}
+
+/* Add some padding inside the card container */
+.card.container {
+  padding: 2px 16px;
+}
+
+.portrait-image{
+border-radius: 5px 5px 0 0;
+}
