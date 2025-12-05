@@ -3,7 +3,7 @@
 <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Contact</title>
+        <title>Project</title>
         <link rel="stylesheet" href="style.css">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     </head>
@@ -33,11 +33,55 @@
     </div>
   </div>
 </nav>
-<div class="container mt-5 text-center">
-    <button id="projectButton" class="btn btn-primary">
-        My Project
-    </button>
-</div>
-<script src="Assets/Scripts/index.js"></script>
+        <div class="container3 py-5">
+            <h1 class="text-center fw-bold mb-5">ADD MY PROJECT</h1>
+              <form id="projectForm" class="p-4 rounded" style="background-color: #DDE3E8;">
+
+              <label class="fw-bold">Project Name</label>
+              <input type="text" id="name" class="form-control mb-3" required>
+
+              <div class="row">
+                  <div class="col-md-6">
+                      <label class="fw-bold">Start Date</label>
+                      <input type="date" id="start" class="form-control mb-3" required>
+                  </div>
+                  <div class="col-md-6">
+                      <label class="fw-bold">End Date</label>
+                      <input type="date" id="end" class="form-control mb-3" required>
+                  </div>
+              </div>
+
+              <label class="fw-bold">Description</label>
+              <textarea id="description" class="form-control mb-3" rows="4"></textarea>
+
+              <label class="fw-bold">Programming Language</label>
+              <div class="row mb-3">
+                  <div class="col-6">
+                      <input type="checkbox" id="node"> HTML CSS JS
+                  </div>
+                  <div class="col-6">
+                      <input type="checkbox" id="next"> Python
+                  </div>
+                  <div class="col-6">
+                      <input type="checkbox" id="react"> Java
+                  </div>
+                  <div class="col-6">
+                      <input type="checkbox" id="ts"> Golang
+                  </div>
+              </div>
+
+              <label class="fw-bold">Upload Image</label>
+              <input type="file" id="image" class="form-control mb-4" accept="image/*">
+
+              <button type="submit" class="btn btn-dark px-4">Submit</button>
+          </form>
+           <h1 class="text-center fw-bold mt-5">MY PROJECT</h1>
+
+        
+        <div id="projectList" class="row mt-4 g-4"></div>
+
+    </div>
+        </div>
+        <script src="Assets/Scripts/index.js"></script>
 </body>
 </html>
