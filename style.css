@@ -97,3 +97,7 @@ font-size: 14px;
 border: none;
 cursor: pointer;
 }
+
+.navbar-img{
+  width: 100px;
+}

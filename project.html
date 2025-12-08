@@ -10,7 +10,7 @@
 <body>
             <nav class="navbar navbar-expand-lg navbar-light bg-light">
   <div class="container-fluid">
-    <img src="Assets\Images\logo_clean.png" alt="PFP" width="50px">
+    <img class = "navbar-img" src="Assets\Images\logo_clean.png" alt="PFP">
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -28,7 +28,8 @@
       </ul>
       <form class="d-flex">
         
-        <button class="btn btn-outline-success" onclick="location.href='contact.html'">Contact Me</button>
+        <button id="contactBtn" class="btn btn-outline-success" type="button">Contact Me</button>
+
       </form>
     </div>
   </div>
@@ -37,41 +38,41 @@
             <h1 class="text-center fw-bold mb-5">ADD MY PROJECT</h1>
               <form id="projectForm" class="p-4 rounded" style="background-color: #DDE3E8;">
 
-              <label class="fw-bold">Project Name</label>
-              <input type="text" id="name" class="form-control mb-3" required>
+              <h6 class="fw-bold">Project Name</h6>
+              <input type="text" id="name" class="form-control mb-3" autocomplete="off" required>
 
               <div class="row">
                   <div class="col-md-6">
-                      <label class="fw-bold">Start Date</label>
-                      <input type="date" id="start" class="form-control mb-3" required>
+                      <h6 class="fw-bold">Start Date</h6>
+                      <input type="date" id="start" class="form-control mb-3" autocomplete="off" required>
                   </div>
                   <div class="col-md-6">
-                      <label class="fw-bold">End Date</label>
-                      <input type="date" id="end" class="form-control mb-3" required>
+                      <h6 class="fw-bold">End Date</h6>
+                      <input type="date" id="end" class="form-control mb-3" autocomplete="off" required>
                   </div>
               </div>
 
-              <label class="fw-bold">Description</label>
-              <textarea id="description" class="form-control mb-3" rows="4"></textarea>
+              <h6 class="fw-bold">Description</h6>
+              <textarea id="description" class="form-control mb-3" autocomplete="off" rows="4"></textarea>
 
-              <label class="fw-bold">Programming Language</label>
+              <h6 class="fw-bold">Programming Language</h6>
               <div class="row mb-3">
                   <div class="col-6">
-                      <input type="checkbox" id="node"> HTML CSS JS
+                      <input type="checkbox" id="html"> HTML CSS JS
                   </div>
                   <div class="col-6">
-                      <input type="checkbox" id="next"> Python
+                      <input type="checkbox" id="python"> Python
                   </div>
                   <div class="col-6">
-                      <input type="checkbox" id="react"> Java
+                      <input type="checkbox" id="java"> Java
                   </div>
                   <div class="col-6">
-                      <input type="checkbox" id="ts"> Golang
+                      <input type="checkbox" id="golang"> Golang
                   </div>
               </div>
 
-              <label class="fw-bold">Upload Image</label>
-              <input type="file" id="image" class="form-control mb-4" accept="image/*">
+              <h6 class="fw-bold">Upload Image</h6>
+              <input type="file" id="image" class="form-control mb-4" autocomplete="off" accept="image/*">
 
               <button type="submit" class="btn btn-dark px-4">Submit</button>
           </form>
