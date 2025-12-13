@@ -1,5 +1,6 @@
 const express = require("express");
 const path = require("path");
+const pool = require("./config/database");
 
 const app = express();
 const PORT = 3000;
@@ -18,4 +19,14 @@ app.use("/api/projects", projectRoutes);
 // Run server
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
+});
+
+app.get("/projects", async (req, res) => {
+  try {
+    const result = await pool.query("SELECT * FROM projects ORDER BY created_at DESC");
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Server error");
+  }
 });
