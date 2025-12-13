@@ -1,3 +1,23 @@
+function loadProjects() {
+    fetch("/api/projects")
+        .then(res => res.json())
+        .then(projects => {
+            document.getElementById("projectList").innerHTML =
+                projects.map(project => `
+                    <div class="col-md-4">
+                        <div class="project-card p-3">
+                            <h5>${project.name}</h5>
+                            <p>${project.description}</p>
+                            <button onclick="deleteProject('${project.id}')">Delete</button>
+                        </div>
+                    </div>
+                `).join("");
+        });
+}
+
+loadProjects();
+
+
 document.getElementById("contactBtn")?.addEventListener("click", function(event) {
     event.preventDefault(); 
     window.location.href = "contact.html";
