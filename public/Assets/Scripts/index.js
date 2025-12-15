@@ -1,7 +1,3 @@
-document.addEventListener("DOMContentLoaded", () => {
-    loadProjects();
-});
-
 function loadProjects() {
     fetch("/api/projects")
         .then(res => res.json())
@@ -20,31 +16,22 @@ document.getElementById("contactBtn")?.addEventListener("click", function(event)
 document.getElementById("projectForm")?.addEventListener("submit", function (e) {
     e.preventDefault();
 
-    const data = {
-        name: document.getElementById("name").value,
-        start: document.getElementById("start").value,
-        end: document.getElementById("end").value,
-        description: document.getElementById("description").value,
-        language: {
-            html: document.getElementById("html").checked,
-            python: document.getElementById("python").checked,
-            java: document.getElementById("java").checked,
-            golang: document.getElementById("golang").checked
-        }
-    };
+    const data = { name: document.getElementById("name").value, start: document.getElementById("start").value, end: document.getElementById("end").value, description: document.getElementById("description").value, language: { html: document.getElementById("html").checked, python: document.getElementById("python").checked, java: document.getElementById("java").checked, golang: document.getElementById("golang").checked } };
+
+
+    const imageFile = document.getElementById("image").files[0];
+    if (imageFile) {
+        formData.append("image", imageFile);
+    }
 
     fetch("/api/projects", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
+        body: formData
     })
     .then(res => res.json())
-    .then(() => {
-        alert("Project berhasil ditambahkan!");
-        loadProjects();
-        this.reset();
-    });
+    .then(() => loadProjects());
 });
+
 
 function addProject(name, start, end, description, language, imageURL) {
     let newProject = {
@@ -65,29 +52,44 @@ function addProject(name, start, end, description, language, imageURL) {
 
 function displayProjects(projects) {
     const container = document.getElementById("projectList");
-
+    
     container.innerHTML = projects
         .map(project => `
             <div class="col-md-4">
                 <div class="project-card p-3">
 
-                    <img src="${project.imageURL}" class="card-img-top">
+                    <img src="${project.image_url}" class="card-img-top">
+
 
                     <h5 class="mt-3 fw-bold">${project.name}</h5>
-                    <small>Durasi: ${countDuration(project.start, project.end)}</small>
+
+                    <small>
+                        Durasi: ${countDuration(project.start_date, project.end_date)}
+                    </small>
 
                     <p class="mt-2">${project.description}</p>
 
-                        <div class="d-flex gap-2 mb-2 fs-4">
-                            ${project.language.html ? "HTML" : ""}
-                            ${project.language.python ? "Python" : ""}
-                            ${project.language.java ? "Java" : ""}
-                            ${project.language.golang ? "Golang" : ""}
-                        </div>
+                    <div class="d-flex gap-2 mb-2 fs-6 flex-wrap">
+                        ${project.language?.html ? "HTML" : ""}
+                        ${project.language?.python ? "Python" : ""}
+                        ${project.language?.java ? "Java" : ""}
+                        ${project.language?.golang ? "Golang" : ""}
+                    </div>
 
                     <div class="d-flex justify-content-between">
-                        <button class="btn btn-dark btn-sm" onclick="editProject('${project.id}')">Edit</button>
-                        <button class="btn btn-danger btn-sm" onclick="deleteProject('${project.id}')">Delete</button>
+                        <button 
+                            class="btn btn-dark btn-sm"
+                            onclick="editProject('${project.id}')"
+                        >
+                            Edit
+                        </button>
+
+                        <button 
+                            class="btn btn-danger btn-sm"
+                            onclick="deleteProject('${project.id}')"
+                        >
+                            Delete
+                        </button>
                     </div>
 
                 </div>
@@ -96,25 +98,35 @@ function displayProjects(projects) {
         .join("");
 }
 
+
 function deleteProject(id) {
     if (!confirm("Yakin ingin hapus project?")) return;
 
     fetch(`/api/projects/${id}`, {
         method: "DELETE"
     })
-    .then(() => {
-        loadProjects();
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("Project berhasil dihapus");
+            loadProjects();
+        } else {
+            alert("Gagal menghapus project");
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Terjadi error");
     });
 }
 
+
 function countDuration(start, end) {
-    let s = new Date(start);
-    let e = new Date(end);
-
-    let diff = e - s;
-    let months = Math.floor(diff / (1000 * 60 * 60 * 24 * 30));
-
-    return months + " Bulan";
+    const startDate = new Date(start);
+    const endDate = new Date(end);
+    const diff = endDate - startDate;
+    const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+    return `${days} hari`;
 }
 
 function updateProject(id, data) {
@@ -128,3 +140,9 @@ function updateProject(id, data) {
         loadProjects();
     });
 }
+
+window.deleteProject = deleteProject;
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadProjects();
+});
