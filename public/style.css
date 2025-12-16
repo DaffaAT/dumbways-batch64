@@ -101,3 +101,25 @@ cursor: pointer;
 .navbar-img{
   width: 100px;
 }
+
+.toggle {
+text-align: center;
+margin-top: 15px;
+font-size: 14px;
+}
+.toggle a {
+color: #007bff;
+text-decoration: none;
+cursor: pointer;
+}
+
+.auth-container {
+background: #fff;
+padding: 30px;
+width: 350px;
+border-radius: 8px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+justify-content: center;
+align-items: center;
+}

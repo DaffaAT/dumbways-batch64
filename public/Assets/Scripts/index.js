@@ -146,3 +146,83 @@ window.deleteProject = deleteProject;
 document.addEventListener("DOMContentLoaded", () => {
     loadProjects();
 });
+
+function showRegister() {
+    document.getElementById('login-box').style.display = 'none';
+    document.getElementById('register-box').style.display = 'block';
+}
+
+function showLogin() {
+    document.getElementById('register-box').style.display = 'none';
+    document.getElementById('login-box').style.display = 'block';
+}
+
+//register
+function register() {
+    const username = document.getElementById("register-username").value;
+    const password = document.getElementById("register-password").value;
+
+    if (!username || !password) {
+        alert("Username dan password wajib diisi");
+        return;
+    }
+
+    fetch("/api/projects/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: username,
+            password: password
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.user) {
+            alert("Registrasi berhasil");
+            console.log("REGISTER SUCCESS:", data);
+        } else {
+            alert(data.message || "Registrasi gagal");
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Terjadi error saat register");
+    });
+}
+
+//login
+function login() {
+    const username = document.getElementById("login-username").value;
+    const password = document.getElementById("login-password").value;
+
+    if (!username || !password) {
+        alert("Username dan password wajib diisi");
+        return;
+    }
+
+    fetch("/api/projects/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: username,
+            password: password
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.user) {
+            alert("Login berhasil");
+            console.log("LOGIN SUCCESS:", data);
+        } else {
+            alert(data.message || "Login gagal");
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Terjadi error saat login");
+    });
+}

@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const pool = require("../config/database");
+const bcrypt = require('bcrypt');
 
 //UPLOAD IMAGE
 const multer = require("multer");
@@ -131,6 +132,80 @@ router.delete("/:id", async (req, res) => {
     );
 
     res.json({ success: true });
+});
+
+//Register user
+router.post('/register', async (req, res) => {
+    const { username, password } = req.body;
+    console.log("BODY:", req.body);
+
+    if (!username || !password) {
+        console.log("REGISTER FAILED: Data tidak lengkap");
+        return res.status(400).json({ message: 'Username dan password wajib diisi' });
+    }
+
+    try {
+        // hash password
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        const result = await pool.query(
+            'INSERT INTO users (username, password) VALUES ($1, $2) RETURNING id, username',
+            [username, hashedPassword]
+        );
+
+        console.log("REGISTER SUCCESS:", result.rows[0]);
+        res.status(201).json({
+            message: 'Registrasi berhasil',
+            user: result.rows[0]
+        });
+    } catch (err) {
+        if (err.code === '23505') {
+            return res.status(409).json({ message: 'Username sudah digunakan' });
+        }
+        console.error(err);
+        res.status(500).json({ message: 'Server error' });
+    }
+});
+
+//Login User
+router.post('/login', async (req, res) => {
+    const { username, password } = req.body;
+    console.log("BODY:", req.body);
+
+    try {
+        const result = await pool.query(
+            'SELECT * FROM users WHERE username = $1',
+            [username]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(401).json({ message: 'Username tidak ditemukan' });
+        }
+
+        const user = result.rows[0];
+        const match = await bcrypt.compare(password, user.password);
+
+        if (!match) {
+            console.log("LOGIN FAILED: Wrong password");
+            return res.status(401).json({ message: 'Password salah' });
+        }
+
+        console.log("LOGIN SUCCESS:", {
+            id: user.id,
+            username: user.username
+        });
+        res.json({
+            message: 'Login berhasil',
+            user: {
+                id: user.id,
+                username: user.username
+            }
+        });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Server error' });
+    }
 });
 
 module.exports = router;
