@@ -37,89 +37,109 @@ router.get("/", async (req, res) => {
 });
 
 // CREATE PROJECT
+router.post("/", upload.single("image"), async (req, res) => {
+    try {
+        console.log("REQ BODY:", req.body);
+        console.log("REQ FILE:", req.file);
 
-router.post("/",upload.single("image"), async (req, res) => {
-    console.log("DATA DARI FRONTEND:", req.body);
-    console.log("FILE:", req.file);
+        const { name, start, end, description } = req.body;
 
-const { name, start, end, description, language } = req.body;
+        let language;
+        try {
+            language = req.body.language ? JSON.parse(req.body.language) : {};
+        } catch (parseError) {
+            console.error("Error parsing language:", parseError);
+            language = { html: false, python: false, java: false, golang: false };
+        }
 
-    const html = req.body.language?.html === "true";
-    const python = req.body.language?.python === "true";
-    const java = req.body.language?.java === "true";
-    const golang = req.body.language?.golang === "true";
+        const query = `
+            INSERT INTO projects
+            (name, start_date, end_date, description, html, python, java, golang, image_url)
+            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+            RETURNING *
+        `;
 
-    const imageURL = req.file
-        ? `/uploads/${req.file.filename}`
-        : null;
+        const values = [
+            name,
+            start,
+            end,
+            description,
+            language.html || false,
+            language.python || false,
+            language.java || false,
+            language.golang || false,
+            req.file ? `/uploads/${req.file.filename}` : null
+        ];
 
-    const query = `
-        INSERT INTO projects
-        (name, start_date, end_date, description, html, python, java, golang, image_url)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
-        RETURNING *
-    `;
+        console.log("VALUES:", values);
 
-    const values = [ 
-        name, 
-        start, 
-        end, 
-        description, 
-        language.html, 
-        language.python, 
-        language.java, 
-        language.golang 
-    ];
+        const result = await pool.query(query, values);
 
-    const result = await pool.query(query, values);
+        res.json({ success: true, data: result.rows[0] });
 
-    res.json(result.rows[0]);
+    } catch (err) {
+        console.error("SERVER ERROR:", err);
+        res.status(500).json({ success: false, message: err.message });
+    }
 });
-
 // UPDATE PROJECT
-
-router.put("/:id", async (req, res) => {
+router.put("/:id", upload.single("image"), async (req, res) => {
     try {
         const { id } = req.params;
-        const {
-            name,
-            start_date,
-            end_date,
-            description,
-            html,
-            python,
-            java,
-            golang,
-            image_url
-        } = req.body;
 
-        const result = await pool.query(
-            `UPDATE projects SET
-                name=$1,
-                start_date=$2,
-                end_date=$3,
-                description=$4,
-                html=$5,
-                python=$6,
-                java=$7,
-                golang=$8,
-                image_url=$9
-             WHERE id=$10
-             RETURNING *`,
-            [name, start_date, end_date, description, html, python, java, golang, image_url, id]
-        );
+        console.log("UPDATE BODY:", req.body);
+        console.log("UPDATE FILE:", req.file);
+
+        const { name, start, end, description } = req.body;
+
+        let language;
+        try {
+            language = req.body.language ? JSON.parse(req.body.language) : {};
+        } catch (err) {
+            console.error("Language parse error:", err);
+            language = {};
+        }
+
+        const query = `
+            UPDATE projects SET
+                name = $1,
+                start_date = $2,
+                end_date = $3,
+                description = $4,
+                html = $5,
+                python = $6,
+                java = $7,
+                golang = $8,
+                image_url = COALESCE($9, image_url)
+            RETURNING *
+        `;
+
+        const values = [
+            name,
+            start,
+            end,
+            description,
+            language.html || false,
+            language.python || false,
+            language.java || false,
+            language.golang || false,
+            req.file ? `/uploads/${req.file.filename}` : null
+        ];
+
+        const result = await pool.query(query, values);
 
         if (result.rowCount === 0) {
-            return res.status(404).json({ success: false });
+            return res.status(404).json({ success: false, message: "Project not found" });
         }
 
         res.json({ success: true, data: result.rows[0] });
 
     } catch (err) {
-        console.error(err);
-        res.status(500).json({ success: false });
+        console.error("UPDATE ERROR:", err);
+        res.status(500).json({ success: false, message: err.message });
     }
 });
+
 
 // DELETE PROJECT
 
